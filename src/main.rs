@@ -46,6 +46,9 @@ const DIABLO_MODEL: WaveFrontObjSource = WaveFrontObjSource::new(
 );
 
 fn main() -> Result<(), String> {
+    dbg!(rayon::current_num_threads());
+    dbg!(rayon::max_num_threads());
+    
     let afro_obj = WavefrontObj::from_sources_struct(&AFRO_MODEL)?;
     let floor_obj = WavefrontObj::from_sources_struct(&FLOOR_MODEL)?;
     let diablo_obj = WavefrontObj::from_sources_struct(&DIABLO_MODEL)?;
