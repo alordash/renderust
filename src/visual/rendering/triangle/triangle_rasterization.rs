@@ -1,5 +1,6 @@
 use glam::{Mat3A, Vec3A};
 use image::{DynamicImage, GenericImageView};
+use rayon::prelude::*;
 
 use crate::{
     math::{
@@ -20,9 +21,9 @@ use crate::{
 
 pub fn render_triangle_mesh(
     vertices: &[Vertex; 3],
-    canvas: &mut DrawingBuffer,
+    canvas: usize,
     texture: &DynamicImage,
-    lights: &mut Vec<LightSource>,
+    lights: usize,
     normal_map: Option<&PlaneBuffer<Vec3A>>,
     spec_map: Option<&DynamicImage>,
     glow_map: Option<&DynamicImage>,
@@ -85,9 +86,11 @@ pub fn render_triangle_mesh(
         let d_interp = v_end - v_start;
         let range = short_calc.get_interpolation_range();
 
-        for x in range {
+        range.into_par_iter().for_each(|x| {
             let mut v1 = short_calc.interpolate(x, d_interp, v_start);
             let mut v2 = long_calc.interpolate(x, d_long_v, l_v);
+            let canvas: &mut DrawingBuffer = unsafe { core::mem::transmute(canvas) };
+            let lights: &mut Vec<LightSource> = unsafe { core::mem::transmute(lights) };
 
             if v1.y > v2.y {
                 (v1, v2) = (v2, v1);
@@ -217,7 +220,7 @@ pub fn render_triangle_mesh(
                 *z_val = z_depth;
                 canvas[p] = new_color;
             }
-        }
+        });
     };
 
     filler(l_calc, l_v, m_v);

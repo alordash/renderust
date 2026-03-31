@@ -1,7 +1,8 @@
+use rayon::iter::*;
 use std::ops::Range;
 
 use glam::{Mat4, Vec2};
-
+use rayon::prelude::*;
 use crate::{
     math::geometry::apply_transform_matrix::{
         vector_apply_transform_matrix, vertex_apply_transform_matrix,
@@ -26,7 +27,7 @@ pub fn calculate_wavefront_faces(
 
     let faces = wavefront_obj
         .faces
-        .iter()
+        .par_iter()
         .map(|face| {
             let mut screen_vertices = [Vertex::default(); 3];
 

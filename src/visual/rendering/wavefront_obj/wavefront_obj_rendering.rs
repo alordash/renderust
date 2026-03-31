@@ -1,5 +1,5 @@
 use glam::Mat4;
-
+use rayon::prelude::*;
 use crate::{
     math::geometry::{
         apply_transform_matrix::vertex_apply_transform_matrix, primitives::line::Line,
@@ -92,12 +92,14 @@ pub fn render_wavefront_mesh(
         0.0..canvas.get_height() as f32,
     );
 
-    for face in faces.iter() {
+    let canvas_ptr = canvas as *const _ as usize;
+    let lights_ptr = &lights as *const _ as usize;
+    faces.par_iter().for_each(|face| 
         render_triangle_mesh(
             &face,
-            canvas,
+            canvas_ptr,
             &wavefront_obj.texture,
-            &mut lights,
+            lights_ptr,
             if model.use_normal_map {
                 wavefront_obj.normal_map.as_ref()
             } else {
@@ -113,6 +115,6 @@ pub fn render_wavefront_mesh(
             } else {
                 None
             },
-        );
-    }
+        )
+    );
 }
