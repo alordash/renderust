@@ -18,6 +18,7 @@ use crate::{
     },
 };
 
+#[hotcode::hotreload]
 pub fn render_triangle_mesh(
     vertices: &[Vertex; 3],
     canvas: &mut DrawingBuffer,

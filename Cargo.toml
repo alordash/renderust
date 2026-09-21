@@ -3,6 +3,9 @@ name = "renderust"
 version = "0.1.0"
 edition = "2021"
 
+[lib]
+crate-type = ["cdylib", "lib"]
+
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 [dependencies]
 minifb = "0.28.0"
@@ -11,3 +14,8 @@ num = "0.4.0"
 image = "0.23.12"
 glam = "0.21.3"
 derive_builder = "0.11.2"
+hotcode = "0.1.0"
+
+[[bin]]
+name = "main"
+path = "bin/main.rs"

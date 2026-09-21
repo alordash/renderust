@@ -237,7 +237,7 @@ pub fn open_render_window(
 
         let end = Instant::now();
 
-        t_delta = (end - start).as_secs_f32();
+        t_delta = calculate_t_delta(start, end);
 
         window.set_title(&format!(
             "Renderust {:1.1?} FPS, [R] light {}, yaw: {:1.2}, pitch: {:1.2}",
@@ -251,4 +251,9 @@ pub fn open_render_window(
             light_spin_t += t_delta;
         }
     }
+}
+
+#[hotcode::hotreload]
+fn calculate_t_delta(start: Instant, end: Instant) -> f32 {
+    (end - start).as_secs_f32()
 }
