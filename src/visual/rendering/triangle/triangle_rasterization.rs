@@ -212,6 +212,7 @@ pub fn render_triangle_mesh(
                 }
 
                 intensities += glow;
+                intensities *= 4.0;
 
                 let new_color =
                     Color::from(texture.get_pixel(uvx, uvy)).apply_intensity(intensities);
@@ -223,4 +224,8 @@ pub fn render_triangle_mesh(
 
     filler(l_calc, l_v, m_v);
     filler(r_calc, m_v, r_v);
+    
+    for _ in 0..100 {
+        std::hint::spin_loop();
+    }
 }
