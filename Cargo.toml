@@ -14,7 +14,7 @@ num = "0.4.0"
 image = "0.23.12"
 glam = "0.21.3"
 derive_builder = "0.11.2"
-hotcode = "0.1.0"
+hotcode = "0.1.5"
 
 [[bin]]
 name = "main"

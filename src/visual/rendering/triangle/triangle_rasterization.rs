@@ -18,7 +18,7 @@ use crate::{
     },
 };
 
-#[hotcode::hotreload]
+#[hotcode::hotreload(always)]
 pub fn render_triangle_mesh(
     vertices: &[Vertex; 3],
     canvas: &mut DrawingBuffer,
@@ -212,10 +212,9 @@ pub fn render_triangle_mesh(
                 }
 
                 intensities += glow;
-                intensities *= 4.0;
+                intensities *= 2.0;
 
-                let new_color =
-                    Color::from(texture.get_pixel(uvx, uvy)).apply_intensity(intensities);
+                let new_color = pixel_color(texture, (uvx, uvy), intensities);
                 *z_val = z_depth;
                 canvas[p] = new_color;
             }
@@ -224,8 +223,15 @@ pub fn render_triangle_mesh(
 
     filler(l_calc, l_v, m_v);
     filler(r_calc, m_v, r_v);
-    
+
     for _ in 0..100 {
         std::hint::spin_loop();
     }
+}
+
+#[hotcode::hotreload(always)]
+fn pixel_color(texture: &DynamicImage, (uvx, uvy): (u32, u32), intensities: Vec3A) -> Color {
+    let mut result = Color::from(texture.get_pixel(uvx, uvy));
+    result = result.apply_intensity(intensities);
+    return result;
 }
